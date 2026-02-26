@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azania Vendor Portal</title>
+
+<style>
+:root{
+  --green:#0f3d2e;
+  --green-light:#1f6b52;
+  --bg:#f6f8f7;
+  --white:#fff;
+  --gray:#6b7280;
+  --shadow:0 10px 30px rgba(0,0,0,.08);
+  --radius:14px;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Segoe UI, Arial, sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:#111;
+}
+
+/* ===== LAYOUT ===== */
+.container{
+  display:flex;
+  min-height:100vh;
+}
+
+/* Sidebar */
+.sidebar{
+  width:260px;
+  background:var(--green);
+  color:#fff;
+  padding:20px;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  margin-bottom:30px;
+}
+
+.menu a{
+  display:block;
+  padding:12px 14px;
+  border-radius:10px;
+  color:#fff;
+  text-decoration:none;
+  margin-bottom:8px;
+  transition:.2s;
+}
+
+.menu a:hover{
+  background:var(--green-light);
+}
+
+/* Main */
+.main{
+  flex:1;
+  padding:25px;
+}
+
+/* Cards */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  margin-bottom:25px;
+}
+
+.card{
+  background:var(--white);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+
+.card h3{
+  font-size:14px;
+  color:var(--gray);
+}
+
+.card p{
+  font-size:28px;
+  font-weight:bold;
+  margin-top:8px;
+}
+
+/* Sections */
+.section{
+  background:var(--white);
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow:var(--shadow);
+  margin-bottom:25px;
+}
+
+.section h2{
+  margin-bottom:15px;
+  font-size:20px;
+}
+
+/* Forms */
+input,select,button,textarea{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  margin-top:8px;
+  font-size:14px;
+}
+
+button{
+  background:var(--green);
+  color:#fff;
+  border:none;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover{
+  background:var(--green-light);
+}
+
+/* Plan cards */
+.plan-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:15px;
+}
+
+.plan{
+  border:2px solid #ddd;
+  border-radius:12px;
+  padding:18px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.plan.active{
+  border-color:var(--green);
+  background:#e8f3ef;
+}
+
+.plan h3{
+  margin-bottom:8px;
+}
+
+.hidden{
+  display:none;
+}
+
+/* Login/Register */
+.auth-box{
+  max-width:420px;
+  margin:70px auto;
+  background:var(--white);
+  padding:30px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+.auth-box h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+/* Tables */
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th,td{
+  padding:12px;
+  border-bottom:1px solid #eee;
+  text-align:left;
+  font-size:14px;
+}
+
+th{
+  color:var(--gray);
+}
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN / REGISTER ===== -->
+<div id="authPage" class="auth-box">
+  <h2>Azania Vendor Portal</h2>
+  <input type="text" id="vendorName" placeholder="Business Name">
+  <input type="email" id="vendorEmail" placeholder="Email">
+  <button onclick="loginVendor()">Register / Login</button>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div id="dashboard" class="container hidden">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">Azania Vendor</div>
+    <div class="menu">
+      <a onclick="showSection('home')">Dashboard</a>
+      <a onclick="showSection('plans')">Choose Plan</a>
+      <a onclick="showSection('onboarding')">Onboarding</a>
+      <a onclick="showSection('store')">Create Store</a>
+      <a onclick="showSection('orders')">Orders</a>
+      <a onclick="logout()">Logout</a>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+
+    <!-- HOME -->
+    <div id="home" class="page">
+      <div class="cards">
+        <div class="card"><h3>Total Sales</h3><p>152</p></div>
+        <div class="card"><h3>Total Revenue</h3><p>R 24,500</p></div>
+        <div class="card"><h3>Customers</h3><p>68</p></div>
+        <div class="card"><h3>Shipments</h3><p>23</p></div>
+      </div>
+
+      <div class="section">
+        <h2>Recent Orders</h2>
+        <table>
+          <tr><th>Order ID</th><th>Customer</th><th>Status</th><th>Amount</th></tr>
+          <tr><td>#AZ101</td><td>John M.</td><td>Delivered</td><td>R 850</td></tr>
+          <tr><td>#AZ102</td><td>Sarah K.</td><td>Pending</td><td>R 420</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- PLANS -->
+    <div id="plans" class="page hidden">
+      <div class="section">
+        <h2>Choose Your Business Plan</h2>
+        <div class="plan-grid">
+          <div class="plan" onclick="selectPlan('commission')" id="commissionPlan">
+            <h3>Commission Plan</h3>
+            <p>✔ Pay 10% per sale</p>
+            <p>✔ No monthly fee</p>
+            <p>✔ Ideal for new vendors</p>
+          </div>
+
+          <div class="plan" onclick="selectPlan('monthly')" id="monthlyPlan">
+            <h3>Monthly Plan</h3>
+            <p>✔ R499 / month</p>
+            <p>✔ 0% commission</p>
+            <p>✔ Ideal for high-volume sellers</p>
+          </div>
+        </div>
+        <button style="margin-top:15px" onclick="savePlan()">Confirm Plan</button>
+        <p id="planResult" style="margin-top:10px;color:var(--green)"></p>
+      </div>
+    </div>
+
+    <!-- ONBOARDING -->
+    <div id="onboarding" class="page hidden">
+      <div class="section">
+        <h2>Vendor Onboarding</h2>
+        <input type="text" placeholder="Business Registration Number">
+        <input type="text" placeholder="Owner Full Name">
+        <input type="file">
+        <input type="file">
+        <button>Submit Documents</button>
+      </div>
+    </div>
+
+    <!-- STORE -->
+    <div id="store" class="page hidden">
+      <div class="section">
+        <h2>Create Your Store</h2>
+        <input type="text" placeholder="Store Name">
+        <textarea placeholder="Store Description"></textarea>
+        <button onclick="createStore()">Create Store</button>
+        <p id="storeMsg" style="margin-top:10px;color:var(--green)"></p>
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div id="orders" class="page hidden">
+      <div class="section">
+        <h2>Orders & Shipments</h2>
+        <table>
+          <tr><th>Order ID</th><th>Customer</th><th>Status</th><th>Tracking</th></tr>
+          <tr><td>#AZ201</td><td>Mike T.</td><td>Shipped</td><td>TRK12345</td></tr>
+          <tr><td>#AZ202</td><td>Linda P.</td><td>Processing</td><td>-</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let selectedPlan = "";
+
+// Login/Register
+function loginVendor(){
+  const name = document.getElementById("vendorName").value;
+  if(!name){
+    alert("Please enter business name");
+    return;
+  }
+  document.getElementById("authPage").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+}
+
+// Logout
+function logout(){
+  location.reload();
+}
+
+// Navigation
+function showSection(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+// Plan selection
+function selectPlan(plan){
+  selectedPlan = plan;
+  document.getElementById("commissionPlan").classList.remove("active");
+  document.getElementById("monthlyPlan").classList.remove("active");
+
+  if(plan === "commission"){
+    document.getElementById("commissionPlan").classList.add("active");
+  }else{
+    document.getElementById("monthlyPlan").classList.add("active");
+  }
+}
+
+function savePlan(){
+  if(!selectedPlan){
+    alert("Please select a plan");
+    return;
+  }
+  document.getElementById("planResult").innerText =
+    "You selected the " + selectedPlan + " plan successfully.";
+}
+
+// Store creation
+function createStore(){
+  document.getElementById("storeMsg").innerText = "Store created successfully!";
+}
+</script>
+
+</body>
+</html>

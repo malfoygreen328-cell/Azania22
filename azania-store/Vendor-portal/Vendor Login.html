@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vendor Portal Login</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+    /* =========================
+   Global Reset & Base Style
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+}
+
+body.auth-body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0f3d2e, #1b5e4b);
+  color: #0f3d2e;
+}
+
+/* =========================
+   Container & Box
+========================= */
+.auth-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+}
+
+.auth-box {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 35px 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* =========================
+   Headings & Text
+========================= */
+.auth-box h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #0f3d2e;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.auth-box p {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #4f6f64;
+  margin-bottom: 22px;
+}
+
+/* =========================
+   Inputs
+========================= */
+.auth-box input {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1.5px solid #cfe3db;
+  outline: none;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  background: #f9fffc;
+  color: #0f3d2e;
+}
+
+.auth-box input::placeholder {
+  color: #8aa99f;
+}
+
+.auth-box input:focus {
+  border-color: #1b5e4b;
+  box-shadow: 0 0 0 3px rgba(27, 94, 75, 0.12);
+  background: #ffffff;
+}
+
+/* =========================
+   Buttons
+========================= */
+.auth-box button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #1b5e4b, #0f3d2e);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.3px;
+}
+
+.auth-box button:hover {
+  background: linear-gradient(135deg, #2f7a63, #145243);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(27, 94, 75, 0.35);
+}
+
+.auth-box button:active {
+  transform: scale(0.98);
+}
+
+/* =========================
+   Switch Link (Register)
+========================= */
+.switch {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: #4f6f64;
+}
+
+.switch span {
+  color: #1b5e4b;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.switch span:hover {
+  text-decoration: underline;
+  color: #0f3d2e;
+}
+
+/* =========================
+   Register Box
+========================= */
+#registerBox {
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px solid #e1efe9;
+}
+
+.hidden {
+  display: none;
+}
+
+/* =========================
+   Animations
+========================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   Responsive Design
+========================= */
+@media (max-width: 480px) {
+  .auth-box {
+    padding: 28px 22px;
+  }
+
+  .auth-box h2 {
+    font-size: 1.5rem;
+  }
+}
+
+</style>
+<body class="auth-body">
+
+<div class="auth-container">
+  <div class="auth-box">
+    <h2>Vendor Portal</h2>
+    <p>Login to your account</p>
+
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <p class="switch">Don't have an account? <span onclick="showRegister()">Register</span></p>
+
+    <div id="registerBox" class="hidden">
+      <input type="text" id="name" placeholder="Business Name">
+      <button onclick="register()">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+</body>
+<script>
+    function showRegister() {
+  document.getElementById("registerBox").classList.toggle("hidden");
+}
+
+function login() {
+  const email = document.getElementById("email").value;
+  const pass = document.getElementById("password").value;
+
+  if (email && pass) {
+    localStorage.setItem("vendor", email);
+    window.location.href = "vendor-dashboard.html";
+  } else {
+    alert("Enter email and password");
+  }
+}
+
+function register() {
+  alert("Account created successfully!");
+}
+
+
+</script>
+</html>
